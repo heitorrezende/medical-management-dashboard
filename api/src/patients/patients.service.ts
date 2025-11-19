@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { CreatePatientDto } from './dto/create-patient.dto';
 import { Patient } from './entities/patient.entity';
+import { UpdatePatientDto } from './dto/update-patient.dto';
 
 @Injectable()
 export class PatientsService {
@@ -32,6 +33,14 @@ export class PatientsService {
     },
   ];
 
+  findOne(id: number): Patient {
+    const patient = this.patients.find((patient) => patient.id === id);
+    if (!patient) {
+      throw new Error(`Patient with ID ${id} not found`);
+    }
+    return patient;
+  }
+
   getPatients(): Patient[] {
     return this.patients;
   }
@@ -44,5 +53,13 @@ export class PatientsService {
     };
     this.patients.push(newPatient);
     return newPatient;
+  }
+
+  updatePatient(id: number, updatePatientDto: UpdatePatientDto): Patient {
+    const patient = this.findOne(id);
+    if (updatePatientDto.fullName !== undefined) {
+      patient.fullName = updatePatientDto.fullName;
+    }
+    return patient;
   }
 }
