@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { PatientsModule } from './patients/patients.module';
+import { TasksModule } from './tasks/tasks.module';
 
 @Module({
   imports: [
@@ -10,6 +11,7 @@ import { PatientsModule } from './patients/patients.module';
       exclude: ['/api/**'],
     }),
     PatientsModule,
+    TasksModule,
   ],
 })
 export class AppModule {}
