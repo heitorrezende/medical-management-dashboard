@@ -259,7 +259,12 @@ const Dashboard = () => {
                   {patients.map((patient) => (
                     <TableRow key={patient.id}>
                       <TableCell>{patient.id}</TableCell>
-                      <TableCell>{patient.fullName}</TableCell>
+                      <TableCell
+                        onClick={() => navigate(`/patient/${patient.id}`)}
+                        style={{ cursor: 'pointer', color: 'blue' }}
+                      >
+                        {patient.fullName}
+                      </TableCell>
                       <TableCell>{formatDate(patient.createdAt)}</TableCell>
                     </TableRow>
                   ))}
@@ -344,7 +349,12 @@ const Dashboard = () => {
                   {tasks.map((task) => (
                     <TableRow key={task.id}>
                       <TableCell>{task.id}</TableCell>
-                      <TableCell>{task.patientId}</TableCell>
+                      <TableCell
+                        onClick={() => navigate(`/patient/${task.patientId}`)}
+                        style={{ cursor: 'pointer', color: 'blue' }}
+                      >
+                        {task.patientId}
+                      </TableCell>
                       <TableCell>{task.title}</TableCell>
                       <TableCell>{task.description}</TableCell>
                       <TableCell>

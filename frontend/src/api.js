@@ -14,6 +14,9 @@ export const getPatients = (token, params = {}) =>
     params,
   });
 
+export const getPatient = (token, id) =>
+  axios.get(`/api/patients/${id}`, getAuthHeaders(token));
+
 export const getTasks = (token) =>
   axios.get(`/api/tasks`, getAuthHeaders(token));
 

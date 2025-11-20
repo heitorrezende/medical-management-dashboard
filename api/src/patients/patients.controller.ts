@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, UseGuards, Query } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards, Query, Param } from '@nestjs/common';
 import {
   ApiTags,
   ApiOperation,
@@ -52,6 +52,21 @@ export class PatientsController {
     @Query() paginationQuery: PaginationQueryDto,
   ): Promise<PaginatedResponseDto<Patient>> {
     return this.patientsService.getPatients(paginationQuery);
+  }
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Get a patient by ID' })
+  @ApiResponse({
+    status: 200,
+    description: 'Patient details',
+    type: Patient,
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Patient not found',
+  })
+  async getPatient(@Param('id') id: string): Promise<Patient> {
+    return this.patientsService.findOne(+id);
   }
 
   @Post()
