@@ -16,7 +16,7 @@ export class PatientsController {
     description: 'List of all patients',
     type: [Patient],
   })
-  getPatients(): Patient[] {
+  async getPatients(): Promise<Patient[]> {
     return this.patientsService.getPatients();
   }
 
@@ -28,7 +28,9 @@ export class PatientsController {
     description: 'Patient created successfully',
     type: Patient,
   })
-  createPatient(@Body() createPatientDto: CreatePatientDto): Patient {
+  async createPatient(
+    @Body() createPatientDto: CreatePatientDto,
+  ): Promise<Patient> {
     return this.patientsService.createPatient(createPatientDto);
   }
 }
