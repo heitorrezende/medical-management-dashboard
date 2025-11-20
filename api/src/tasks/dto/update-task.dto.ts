@@ -8,6 +8,7 @@ import {
 } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsSafeString } from '../../validators/safe-string.validator';
 
 export class UpdateTaskDto {
   @ApiPropertyOptional({ example: 1 })
@@ -19,12 +20,14 @@ export class UpdateTaskDto {
   @IsOptional()
   @IsString()
   @IsNotEmpty()
+  @IsSafeString()
   @Transform(({ value }) => value?.trim())
   title?: string;
 
   @ApiPropertyOptional({ example: 'Updated description' })
   @IsOptional()
   @IsString()
+  @IsSafeString()
   @Transform(({ value }) => value?.trim())
   description?: string;
 
