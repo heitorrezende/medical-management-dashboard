@@ -157,10 +157,11 @@ The application uses SQLite with TypeORM. Key entities:
 - Frontend assumes API is available; no offline handling.
 - CORS is configured for development; adjust for production.
 - No rate limiting or advanced validation beyond basic checks.
-- Frontend design is basic. Serves as a vector for testing the API.
+- Frontend design is basic. Serves as a vector for testing the API. It also does not use Typescript (unlike the API that does), a compromise in other to complete all tasks necessary.
 - Better sanitization on both frontend and API is necessary, as well as improving XSS protection.
 - Since queries are simple not much optimization were needed.
 - No password reset is present.
+- Task date validation is very basic
 
 ## What You'd Improve with More Time
 
@@ -173,3 +174,5 @@ The application uses SQLite with TypeORM. Key entities:
 - Implement caching and optimization for performance.
 - implement password reset logic.
 - Implement joins on the queries that needs fields from other tables and index them.
+- Add TS to the frontend as well.
+- Add a date picker for tasks and better validations.
