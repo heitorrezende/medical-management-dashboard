@@ -114,8 +114,14 @@ describe('End to end tests for dashboard API', () => {
         .set('Authorization', `Bearer ${authToken}`)
         .expect(200)
         .expect((res) => {
-          expect(Array.isArray(res.body)).toBe(true);
-          expect(res.body.length).toBeGreaterThan(0);
+          expect(res.body).toHaveProperty('data');
+          expect(res.body).toHaveProperty('meta');
+          expect(Array.isArray(res.body.data)).toBe(true);
+          expect(res.body.data.length).toBeGreaterThan(0);
+          expect(res.body.meta).toHaveProperty('total');
+          expect(res.body.meta).toHaveProperty('page');
+          expect(res.body.meta).toHaveProperty('limit');
+          expect(res.body.meta).toHaveProperty('totalPages');
         });
     });
   });

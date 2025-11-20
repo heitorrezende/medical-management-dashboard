@@ -6,8 +6,11 @@ const getAuthHeaders = (token) => ({
   headers: { Authorization: `Bearer ${token}` },
 });
 
-export const getPatients = (token) =>
-  axios.get(`${API_BASE_URL}/patients`, getAuthHeaders(token));
+export const getPatients = (token, params = {}) =>
+  axios.get(`${API_BASE_URL}/patients`, {
+    ...getAuthHeaders(token),
+    params,
+  });
 
 export const getTasks = (token) =>
   axios.get(`${API_BASE_URL}/tasks`, getAuthHeaders(token));

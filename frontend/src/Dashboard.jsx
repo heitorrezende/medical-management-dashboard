@@ -50,6 +50,13 @@ const Dashboard = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  const [patientsPagination, setPatientsPagination] = useState({
+    page: 1,
+    limit: 5,
+    total: 0,
+    totalPages: 0,
+  });
+
   const [patientDialogOpen, setPatientDialogOpen] = useState(false);
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
 
@@ -66,11 +73,12 @@ const Dashboard = () => {
     formState: { errors: taskErrors },
   } = useForm();
 
-  const fetchPatients = useCallback(async () => {
+  const fetchPatients = useCallback(async (page = 1, limit = 5) => {
     const token = localStorage.getItem("token");
     try {
-      const response = await getPatients(token);
-      setPatients(response.data);
+      const response = await getPatients(token, { page, limit });
+      setPatients(response.data.data); // Access the data array from paginated response
+      setPatientsPagination(response.data.meta); // Update pagination metadata
     } catch {
       console.log("failed to fetch patients");
     }
@@ -258,6 +266,47 @@ const Dashboard = () => {
                 </TableBody>
               </Table>
             </TableContainer>
+
+            {/* Pagination Controls */}
+            {patientsPagination.totalPages > 1 && (
+              <Box sx={{ display: "flex", justifyContent: "center", mt: 2 }}>
+                <Button
+                  variant="outlined"
+                  disabled={patientsPagination.page <= 1}
+                  onClick={() =>
+                    fetchPatients(
+                      patientsPagination.page - 1,
+                      patientsPagination.limit
+                    )
+                  }
+                  sx={{ mr: 1 }}
+                >
+                  Previous
+                </Button>
+                <Typography sx={{ alignSelf: "center", mx: 2, color: "black" }}>
+                  Page {patientsPagination.page} of{" "}
+                  {patientsPagination.totalPages}
+                </Typography>
+                <Typography sx={{ alignSelf: "center", mx: 2, color: "black" }}>
+                  ({patientsPagination.total} total patients)
+                </Typography>
+                <Button
+                  variant="outlined"
+                  disabled={
+                    patientsPagination.page >= patientsPagination.totalPages
+                  }
+                  onClick={() =>
+                    fetchPatients(
+                      patientsPagination.page + 1,
+                      patientsPagination.limit
+                    )
+                  }
+                  sx={{ ml: 1 }}
+                >
+                  Next
+                </Button>
+              </Box>
+            )}
           </Box>
         )}
 

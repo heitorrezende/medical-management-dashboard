@@ -1,13 +1,18 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards, Query } from '@nestjs/common';
 import {
   ApiTags,
   ApiOperation,
   ApiResponse,
   ApiBody,
   ApiBearerAuth,
+  ApiQuery,
 } from '@nestjs/swagger';
 import { PatientsService } from './patients.service';
 import { CreatePatientDto } from './dto/create-patient.dto';
+import {
+  PaginationQueryDto,
+  PaginatedResponseDto,
+} from './dto/pagination-query.dto';
 import { Patient } from './entities/patient.entity';
 import { JwtAuthGuard } from '../users/jwt-auth.guard';
 
@@ -19,14 +24,34 @@ export class PatientsController {
   constructor(private readonly patientsService: PatientsService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Get all patients' })
+  @ApiOperation({ summary: 'Get all patients with pagination' })
+  @ApiQuery({ type: PaginationQueryDto })
   @ApiResponse({
     status: 200,
-    description: 'List of all patients',
-    type: [Patient],
+    description: 'Paginated list of patients',
+    schema: {
+      type: 'object',
+      properties: {
+        data: {
+          type: 'array',
+          items: { $ref: '#/components/schemas/Patient' },
+        },
+        meta: {
+          type: 'object',
+          properties: {
+            total: { type: 'number' },
+            page: { type: 'number' },
+            limit: { type: 'number' },
+            totalPages: { type: 'number' },
+          },
+        },
+      },
+    },
   })
-  async getPatients(): Promise<Patient[]> {
-    return this.patientsService.getPatients();
+  async getPatients(
+    @Query() paginationQuery: PaginationQueryDto,
+  ): Promise<PaginatedResponseDto<Patient>> {
+    return this.patientsService.getPatients(paginationQuery);
   }
 
   @Post()

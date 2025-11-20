@@ -2,6 +2,10 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreatePatientDto } from './dto/create-patient.dto';
+import {
+  PaginationQueryDto,
+  PaginatedResponseDto,
+} from './dto/pagination-query.dto';
 import { Patient } from './entities/patient.entity';
 import { UpdatePatientDto } from './dto/update-patient.dto';
 
@@ -20,8 +24,29 @@ export class PatientsService {
     return patient;
   }
 
-  async getPatients(): Promise<Patient[]> {
-    return this.patientRepository.find();
+  async getPatients(
+    paginationQuery: PaginationQueryDto,
+  ): Promise<PaginatedResponseDto<Patient>> {
+    const { page = 1, limit = 10 } = paginationQuery;
+    const skip = (page - 1) * limit;
+
+    const [data, total] = await this.patientRepository.findAndCount({
+      skip,
+      take: limit,
+      order: { createdAt: 'DESC' },
+    });
+
+    const totalPages = Math.ceil(total / limit);
+
+    return {
+      data,
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages,
+      },
+    };
   }
 
   async createPatient(createPatientDto: CreatePatientDto): Promise<Patient> {
