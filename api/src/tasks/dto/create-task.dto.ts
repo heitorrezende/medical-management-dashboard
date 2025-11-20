@@ -5,6 +5,7 @@ import {
   IsDateString,
   IsEnum,
 } from 'class-validator';
+import { Transform } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateTaskDto {
@@ -15,12 +16,14 @@ export class CreateTaskDto {
   @ApiProperty({ example: 'Complete therapy session' })
   @IsString()
   @IsNotEmpty()
+  @Transform(({ value }) => value?.trim())
   title: string;
 
   @ApiProperty({
     example: 'Do therapy session with the patient',
   })
   @IsString()
+  @Transform(({ value }) => value?.trim())
   description: string;
 
   @ApiProperty({ enum: ['pending', 'in_progress', 'done'], example: 'pending' })

@@ -6,6 +6,7 @@ import {
   IsDateString,
   IsEnum,
 } from 'class-validator';
+import { Transform } from 'class-transformer';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export class UpdateTaskDto {
@@ -18,11 +19,13 @@ export class UpdateTaskDto {
   @IsOptional()
   @IsString()
   @IsNotEmpty()
+  @Transform(({ value }) => value?.trim())
   title?: string;
 
   @ApiPropertyOptional({ example: 'Updated description' })
   @IsOptional()
   @IsString()
+  @Transform(({ value }) => value?.trim())
   description?: string;
 
   @ApiPropertyOptional({

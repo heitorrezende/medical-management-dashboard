@@ -1,4 +1,5 @@
 import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import { Transform } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreatePatientDto {
@@ -6,5 +7,6 @@ export class CreatePatientDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
+  @Transform(({ value }) => value?.trim())
   fullName: string;
 }
