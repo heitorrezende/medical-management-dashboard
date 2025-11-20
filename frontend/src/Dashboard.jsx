@@ -32,9 +32,14 @@ import {
   Delete as DeleteIcon,
 } from "@mui/icons-material";
 import { useForm } from "react-hook-form";
-import axios from "axios";
-
-const API_BASE_URL = "http://localhost:4001";
+import {
+  getPatients,
+  getTasks,
+  createPatient,
+  createTask,
+  updateTaskStatus,
+  deleteTask,
+} from "./api";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -64,9 +69,7 @@ const Dashboard = () => {
   const fetchPatients = useCallback(async () => {
     const token = localStorage.getItem("token");
     try {
-      const response = await axios.get(`${API_BASE_URL}/patients`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await getPatients(token);
       setPatients(response.data);
     } catch {
       console.log("failed to fetch patients");
@@ -76,9 +79,7 @@ const Dashboard = () => {
   const fetchTasks = useCallback(async () => {
     const token = localStorage.getItem("token");
     try {
-      const response = await axios.get(`${API_BASE_URL}/tasks`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await getTasks(token);
       setTasks(response.data);
     } catch {
       console.log("failed to fetch tasks");
@@ -104,6 +105,13 @@ const Dashboard = () => {
     fetchData();
   }, [navigate, fetchData]);
 
+  useEffect(() => {
+    if (success) {
+      const timer = setTimeout(() => setSuccess(""), 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [success]);
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/login");
@@ -112,9 +120,7 @@ const Dashboard = () => {
   const handleCreatePatient = async (data) => {
     const token = localStorage.getItem("token");
     try {
-      await axios.post(`${API_BASE_URL}/patients`, data, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await createPatient(token, data);
       setSuccess("Patient created successfully");
       setPatientDialogOpen(false);
       resetPatient();
@@ -127,9 +133,7 @@ const Dashboard = () => {
   const handleCreateTask = async (data) => {
     const token = localStorage.getItem("token");
     try {
-      await axios.post(`${API_BASE_URL}/tasks`, data, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await createTask(token, data);
       setSuccess("Task created successfully");
       setTaskDialogOpen(false);
       resetTask();
@@ -142,13 +146,7 @@ const Dashboard = () => {
   const handleUpdateTaskStatus = async (taskId, newStatus) => {
     const token = localStorage.getItem("token");
     try {
-      await axios.patch(
-        `${API_BASE_URL}/tasks/${taskId}`,
-        { status: newStatus },
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        }
-      );
+      await updateTaskStatus(token, taskId, newStatus);
       setSuccess("Task updated successfully");
       fetchTasks();
     } catch {
@@ -159,9 +157,7 @@ const Dashboard = () => {
   const handleDeleteTask = async (taskId) => {
     const token = localStorage.getItem("token");
     try {
-      await axios.delete(`${API_BASE_URL}/tasks/${taskId}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await deleteTask(token, taskId);
       setSuccess("Task deleted successfully");
       fetchTasks();
     } catch {
