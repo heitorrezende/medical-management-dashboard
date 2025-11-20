@@ -14,6 +14,7 @@ import { Email, Lock, Visibility, VisibilityOff } from "@mui/icons-material";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
 import axios from "axios";
+import { login } from "./api";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -31,10 +32,7 @@ const Login = () => {
     setLoading(true);
     setError("");
     try {
-      const response = await axios.post(
-        "http://localhost:4001/auth/login",
-        data
-      );
+      const response = await login(data);
       localStorage.setItem("token", response.data.access_token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
       navigate("/dashboard");

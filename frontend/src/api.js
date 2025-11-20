@@ -4,6 +4,10 @@ const getAuthHeaders = (token) => ({
   headers: { Authorization: `Bearer ${token}` },
 });
 
+export const login = (data) => axios.post(`/api/auth/login`, data);
+
+export const register = (data) => axios.post(`/api/auth/register`, data);
+
 export const getPatients = (token, params = {}) =>
   axios.get(`/api/patients`, {
     ...getAuthHeaders(token),

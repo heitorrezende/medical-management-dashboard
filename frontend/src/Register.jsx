@@ -26,6 +26,7 @@ import {
 import { Link as RouterLink, useNavigate } from "react-router";
 import { useForm, Controller } from "react-hook-form";
 import axios from "axios";
+import { register } from "./api";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -45,10 +46,7 @@ const Register = () => {
     setLoading(true);
     setError("");
     try {
-      const response = await axios.post(
-        "http://localhost:4001/auth/register",
-        data
-      );
+      const response = await register(data);
       localStorage.setItem("token", response.data.access_token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
       navigate("/dashboard");
