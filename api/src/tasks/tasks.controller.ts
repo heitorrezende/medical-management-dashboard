@@ -32,14 +32,14 @@ export class TasksController {
     description: 'Task created successfully',
     type: Task,
   })
-  create(@Body() createTaskDto: CreateTaskDto): Task {
+  async create(@Body() createTaskDto: CreateTaskDto): Promise<Task> {
     return this.tasksService.create(createTaskDto);
   }
 
   @Get()
   @ApiOperation({ summary: 'Get all tasks' })
   @ApiResponse({ status: 200, description: 'List of tasks', type: [Task] })
-  findAll(): Task[] {
+  async findAll(): Promise<Task[]> {
     return this.tasksService.findAll();
   }
 
@@ -48,7 +48,7 @@ export class TasksController {
   @ApiParam({ name: 'id', description: 'Task ID', type: Number })
   @ApiResponse({ status: 200, description: 'Task found', type: Task })
   @ApiResponse({ status: 404, description: 'Task not found' })
-  findOne(@Param('id') id: string): Task {
+  async findOne(@Param('id') id: string): Promise<Task> {
     return this.tasksService.findOne(+id);
   }
 
@@ -62,7 +62,10 @@ export class TasksController {
     type: Task,
   })
   @ApiResponse({ status: 404, description: 'Task not found' })
-  update(@Param('id') id: string, @Body() updateTaskDto: UpdateTaskDto): Task {
+  async update(
+    @Param('id') id: string,
+    @Body() updateTaskDto: UpdateTaskDto,
+  ): Promise<Task> {
     return this.tasksService.update(+id, updateTaskDto);
   }
 
@@ -71,7 +74,7 @@ export class TasksController {
   @ApiParam({ name: 'id', description: 'Task ID', type: Number })
   @ApiResponse({ status: 200, description: 'Task deleted successfully' })
   @ApiResponse({ status: 404, description: 'Task not found' })
-  remove(@Param('id') id: string): void {
+  async remove(@Param('id') id: string): Promise<void> {
     return this.tasksService.remove(+id);
   }
 }

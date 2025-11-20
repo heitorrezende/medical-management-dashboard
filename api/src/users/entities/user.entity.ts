@@ -14,7 +14,7 @@ export class User {
   @Column({
     type: 'simple-enum',
     enum: ['admin', 'therapist'],
-    default: 'therapist'
+    default: 'therapist',
   })
   role: 'admin' | 'therapist';
 }

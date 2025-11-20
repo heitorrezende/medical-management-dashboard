@@ -1,68 +1,50 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { Task } from './entities/task.entity';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
 
 @Injectable()
 export class TasksService {
-  private tasks: Task[] = [
-    {
-      id: 1,
-      patientId: 1,
-      title: 'Task 1',
-      description: 'Description task 1',
-      status: 'pending',
-      dueDate: new Date('2025-12-01'),
-      createdAt: new Date('2025-11-19'),
-    },
-    {
-      id: 2,
-      patientId: 2,
-      title: 'Task 2',
-      description: 'Description task 2',
-      status: 'in_progress',
-      dueDate: new Date('2025-12-05'),
-      createdAt: new Date('2025-11-18'),
-    },
-  ];
+  constructor(
+    @InjectRepository(Task)
+    private readonly taskRepository: Repository<Task>,
+  ) {}
 
-  findAll(): Task[] {
-    return this.tasks;
+  async findAll(): Promise<Task[]> {
+    return this.taskRepository.find();
   }
 
-  findOne(id: number): Task {
-    const task = this.tasks.find((task) => task.id === id);
+  async findOne(id: number): Promise<Task> {
+    const task = await this.taskRepository.findOne({ where: { id } });
     if (!task) {
       throw new NotFoundException(`Task with ID ${id} not found`);
     }
     return task;
   }
 
-  create(createTaskDto: CreateTaskDto): Task {
-    const newTask: Task = {
-      id: this.tasks.length + 1,
+  async create(createTaskDto: CreateTaskDto): Promise<Task> {
+    const task = this.taskRepository.create({
       ...createTaskDto,
       dueDate: new Date(createTaskDto.dueDate),
-      createdAt: new Date(),
-    };
-    this.tasks.push(newTask);
-    return newTask;
+    });
+    return this.taskRepository.save(task);
   }
 
-  update(id: number, updateTaskDto: UpdateTaskDto): Task {
-    const task = this.findOne(id);
+  async update(id: number, updateTaskDto: UpdateTaskDto): Promise<Task> {
+    const task = await this.findOne(id);
     Object.assign(task, updateTaskDto);
     if (updateTaskDto.dueDate) {
       task.dueDate = new Date(updateTaskDto.dueDate);
     }
-    return task;
+    return this.taskRepository.save(task);
   }
 
-  remove(id: number): void {
-    const index = this.tasks.findIndex((task) => task.id === id);
-    if (index === -1) {
+  async remove(id: number): Promise<void> {
+    const result = await this.taskRepository.delete(id);
+    if (result.affected === 0) {
       throw new NotFoundException(`Task with ID ${id} not found`);
     }
-    this.tasks.splice(index, 1);
   }
 }
