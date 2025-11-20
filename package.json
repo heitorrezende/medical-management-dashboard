@@ -1,0 +1,13 @@
+{
+    "name": "medical-management-dashboard",
+    "version": "1.0.0",
+    "description": "Medical Management Dashboard",
+    "scripts": {
+        "dev": "concurrently \"npm run dev:api\" \"npm run dev:frontend\"",
+        "dev:api": "cd api && npm run start:dev",
+        "dev:frontend": "cd frontend && npm run dev"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}
