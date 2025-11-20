@@ -1,32 +1,26 @@
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:4001";
-
 const getAuthHeaders = (token) => ({
   headers: { Authorization: `Bearer ${token}` },
 });
 
 export const getPatients = (token, params = {}) =>
-  axios.get(`${API_BASE_URL}/patients`, {
+  axios.get(`/api/patients`, {
     ...getAuthHeaders(token),
     params,
   });
 
 export const getTasks = (token) =>
-  axios.get(`${API_BASE_URL}/tasks`, getAuthHeaders(token));
+  axios.get(`/api/tasks`, getAuthHeaders(token));
 
 export const createPatient = (token, data) =>
-  axios.post(`${API_BASE_URL}/patients`, data, getAuthHeaders(token));
+  axios.post(`/api/patients`, data, getAuthHeaders(token));
 
 export const createTask = (token, data) =>
-  axios.post(`${API_BASE_URL}/tasks`, data, getAuthHeaders(token));
+  axios.post(`/api/tasks`, data, getAuthHeaders(token));
 
 export const updateTaskStatus = (token, taskId, status) =>
-  axios.patch(
-    `${API_BASE_URL}/tasks/${taskId}`,
-    { status },
-    getAuthHeaders(token)
-  );
+  axios.patch(`/api/tasks/${taskId}`, { status }, getAuthHeaders(token));
 
 export const deleteTask = (token, taskId) =>
-  axios.delete(`${API_BASE_URL}/tasks/${taskId}`, getAuthHeaders(token));
+  axios.delete(`/api/tasks/${taskId}`, getAuthHeaders(token));

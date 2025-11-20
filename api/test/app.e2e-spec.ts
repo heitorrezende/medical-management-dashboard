@@ -5,6 +5,7 @@ import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule } from '@nestjs/config';
 
 describe('End to end tests for dashboard API', () => {
   let app: INestApplication<App>;
@@ -14,6 +15,10 @@ describe('End to end tests for dashboard API', () => {
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [
+        ConfigModule.forRoot({
+          isGlobal: true,
+          envFilePath: '../.env',
+        }),
         TypeOrmModule.forRoot({
           type: 'sqlite',
           database: ':memory:',
