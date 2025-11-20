@@ -1,13 +1,25 @@
 .App {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-color: #f3f6fb;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0px 16px;
 }
 
 #root {
   width: 100%;
   margin: 0;
   padding: 0;
+}
+
+.auth-outer {
+  width: 100%;
+
+  margin: 0 auto;
+}
+
+.auth-inner {
+  border-radius: 8px;
+  overflow: hidden;
 }
