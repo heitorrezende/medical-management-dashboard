@@ -7,24 +7,31 @@ import { PatientsModule } from './patients/patients.module';
 import { TasksModule } from './tasks/tasks.module';
 import { UsersModule } from './users/users.module';
 
-@Module({
-  imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-    }),
-    TypeOrmModule.forRoot({
-      type: 'sqlite',
-      database: 'medical-dashboard.db',
-      entities: [__dirname + '/**/*.entity{.ts,.js}'],
-      synchronize: true,
-    }),
+const imports = [
+  ConfigModule.forRoot({
+    isGlobal: true,
+  }),
+  TypeOrmModule.forRoot({
+    type: 'sqlite',
+    database: 'medical-dashboard.db',
+    entities: [__dirname + '/**/*.entity{.ts,.js}'],
+    synchronize: true,
+  }),
+  PatientsModule,
+  TasksModule,
+  UsersModule,
+];
+
+if (process.env.NODE_ENV !== 'production') {
+  imports.push(
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', '..', 'frontend', 'dist'),
       exclude: ['/api/**'],
     }),
-    PatientsModule,
-    TasksModule,
-    UsersModule,
-  ],
+  );
+}
+
+@Module({
+  imports,
 })
 export class AppModule {}

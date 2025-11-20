@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  api:
+    build: ./api
+    ports:
+      - "4001:4001"
+    environment:
+      - NODE_ENV=production
+      - SECRET_KEY=UeXYd9XcssZuAYGDUcSySegNW6OyFIDnpkGjQn/9GNA=
+      - FRONTEND_BASE_URL=http://localhost
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - api
